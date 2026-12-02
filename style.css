@@ -1,0 +1,284 @@
+/*
+Student Names: Zhiger Serik, Azamat Baltabay, Rassul Rymtay
+Student IDs: 240116031, 240116023, 240116038
+Course: PED 379 — Web Programming
+Section: 03 P
+Assignment: Midterm 2 Project
+*/
+
+/* General styles */
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: #f4f5f7;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, p {
+    margin: 0 0 12px;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 20px; }
+h3 { font-size: 17px; }
+h4 { font-size: 16px; }
+
+.muted {
+    color: #62676f;
+}
+
+/* Header and navigation */
+.site-header {
+    background: white;
+    border-bottom: 1px solid #d5d9df;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    color: #25354c;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: #365d96;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main layout */
+main {
+    max-width: 1100px;
+    min-height: 75vh;
+    margin: auto;
+    padding: 24px 20px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #d5d9df;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Study sets and flashcards */
+#sets-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#flashcards-container, #api-result {
+    display: grid;
+    gap: 12px;
+}
+
+.study-card, #api-result article {
+    border: 1px solid #d5d9df;
+    border-radius: 4px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.study-card p {
+    color: #62676f;
+}
+
+.study-card button {
+    margin: 4px 6px 0 0;
+    max-width: 100%;
+}
+
+/* Forms and buttons */
+form {
+    display: grid;
+    gap: 8px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #aeb5bf;
+    border-radius: 4px;
+    font: inherit;
+    color: #222222;
+    background: white;
+}
+
+textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+button {
+    background: #365d96;
+    color: white;
+    border: 1px solid #365d96;
+    border-radius: 4px;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #294a79;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #365d96;
+    outline-offset: 2px;
+}
+
+.danger-button {
+    background: white;
+    color: #9b3030;
+    border-color: #d5b7b7;
+}
+
+.danger-button:hover {
+    background: #f9eeee;
+}
+
+form > button, #flashcards-container > button {
+    justify-self: start;
+}
+
+#add-card-form {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d5d9df;
+}
+
+#quiz-container button {
+    margin-top: 8px;
+}
+
+.search-row {
+    display: flex;
+    gap: 8px;
+}
+
+.search-row input {
+    flex: 1;
+}
+
+#api-status, #form-message {
+    margin-top: 12px;
+}
+
+/* Validation and API feedback */
+#form-message:empty, #card-message:empty, #quiz-message:empty, #api-status:empty {
+    margin: 0;
+    padding: 0;
+}
+
+[data-state], .notice {
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+[data-state="loading"] {
+    color: #174b9e;
+    background: #eaf1ff;
+}
+
+[data-state="success"] {
+    color: #11643b;
+    background: #e9f8ef;
+}
+
+[data-state="empty"] {
+    color: #80520b;
+    background: #fff4db;
+}
+
+[data-state="error"], .notice {
+    color: #9b3030;
+    background: #fff0f2;
+}
+
+footer {
+    border-top: 1px solid #d5d9df;
+    padding: 16px 20px;
+    color: #62676f;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Tablet and mobile layout */
+@media (max-width: 850px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    nav { gap: 12px; }
+    main { padding: 16px 12px; }
+    .panel { padding: 14px; }
+    #sets-container { grid-template-columns: 1fr; }
+    .search-row { flex-direction: column; }
+}
